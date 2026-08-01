@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para alguien especial ❤️</title>
+
+<style>
+
+/* ================================
+   CONFIGURACIÓN
+================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    overflow-x: hidden;
+    background: #02000b;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+
+/* ================================
+   GALAXIA
+================================ */
+
+.galaxia {
+    position: fixed;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 50% 50%,
+            #28104d 0%,
+            #0b0620 35%,
+            #02000b 75%
+        );
+
+    overflow: hidden;
+    z-index: -10;
+}
+
+
+/* Nebulosa */
+
+.galaxia::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 900px;
+    height: 900px;
+
+    left: 50%;
+    top: 50%;
+
+    transform: translate(-50%, -50%);
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(180,80,255,.22),
+            rgba(80,30,180,.12) 30%,
+            transparent 70%
+        );
+
+    filter: blur(35px);
+
+    animation: respirar 7s infinite alternate ease-in-out;
+}
+
+
+@keyframes respirar {
+
+    from {
+        transform:
+            translate(-50%, -50%)
+            scale(.9);
+
+        opacity: .5;
+    }
+
+    to {
+        transform:
+            translate(-50%, -50%)
+            scale(1.2);
+
+        opacity: 1;
+    }
+}
+
+
+/* ================================
+   ESTRELLAS
+================================ */
+
+.estrella {
+
+    position: absolute;
+
+    width: 2px;
+    height: 2px;
+
+    background: white;
+
+    border-radius: 50%;
+
+    animation:
+        parpadear var(--duracion)
+        infinite alternate;
+}
+
+
+@keyframes parpadear {
+
+    from {
+        opacity: .2;
+        transform: scale(.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.4);
+    }
+}
+
+
+/* ================================
+   PANTALLA INICIAL
+================================ */
+
+.pantalla {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    padding: 25px;
+
+    transition:
+        opacity 1.5s ease,
+        transform 1.5s ease;
+}
+
+
+.pantalla.oculta {
+
+    opacity: 0;
+
+    transform: scale(1.15);
+
+    pointer-events: none;
+}
+
+
+.inicio {
+
+    max-width: 700px;
+
+    animation:
+        aparecer 2s ease;
+}
+
+
+.inicio h1 {
+
+    font-size:
+        clamp(35px, 8vw, 70px);
+
+    margin: 0 0 15px;
+
+    text-shadow:
+
+        0 0 10px #ffffff,
+
+        0 0 25px #b66cff,
+
+        0 0 50px #7b2cff;
+}
+
+
+.inicio p {
+
+    font-size:
+        clamp(17px, 4vw, 22px);
+
+    opacity: .85;
+
+    max-width: 550px;
+
+    line-height: 1.6;
+
+    margin: auto;
+}
+
+
+/* ================================
+   BOTÓN
+================================ */
+
+button {
+
+    margin-top: 30px;
+
+    padding: 15px 35px;
+
+    border: none;
+
+    border-radius: 50px;
+
+    background:
+        rgba(255,255,255,.12);
+
+    color: white;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    border:
+        1px solid
+        rgba(255,255,255,.4);
+
+    box-shadow:
+        0 0 15px
+        rgba(190,100,255,.7);
+
+    transition: .3s;
+}
+
+
+button:hover {
+
+    transform: scale(1.08);
+
+    box-shadow:
+        0 0 30px
+        rgba(220,150,255,1);
+}
+
+
+/* ================================
+   CONTENIDO
+================================ */
+
+.contenido {
+
+    display: none;
+
+    opacity: 0;
+
+    transition:
+        opacity 2s ease;
+
+    position: relative;
+
+    z-index: 5;
+}
+
+
+.contenido.visible {
+
+    display: block;
+
+    opacity: 1;
+}
+
+
+/* ================================
+   SECCIONES
+================================ */
+
+.seccion {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 60px 25px;
+
+    position: relative;
+}
+
+
+.titulo {
+
+    font-size:
+        clamp(32px, 7vw, 60px);
+
+    margin-bottom: 20px;
+
+    text-shadow:
+
+        0 0 15px #bd70ff,
+
+        0 0 35px #7d2cff;
+}
+
+
+.texto {
+
+    max-width: 700px;
+
+    font-size:
+        clamp(17px, 4vw, 22px);
+
+    line-height: 1.8;
+
+    opacity: .9;
+}
+
+
+/* ================================
+   FOTO CENTRAL
+================================ */
+
+.orbita {
+
+    width:
+        min(75vw, 380px);
+
+    height:
+        min(75vw, 380px);
+
+    position: relative;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    margin: 30px 0;
+}
+
+
+.orbita::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: -25px;
+
+    border:
+        1px solid
+        rgba(190,120,255,.5);
+
+    border-radius: 50%;
+
+    box-shadow:
+
+        0 0 20px
+        rgba(180,80,255,.5),
+
+        inset 0 0 20px
+        rgba(180,80,255,.3);
+
+    animation:
+        girar 12s linear infinite;
+}
+
+
+.orbita::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: -45px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.12);
+
+    border-radius: 50%;
+
+    animation:
+        girar 20s linear infinite reverse;
+}
+
+
+@keyframes girar {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+.foto-central {
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    border:
+        4px solid
+        rgba(255,255,255,.8);
+
+    box-shadow:
+
+        0 0 20px #d08cff,
+
+        0 0 50px #8c3cff,
+
+        0 0 100px
+        rgba(150,50,255,.5);
+
+    animation:
+        flotar 5s ease-in-out infinite;
+}
+
+
+@keyframes flotar {
+
+    0%,100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+
+/* ================================
+   CORAZONES
+================================ */
+
+.corazon {
+
+    position: fixed;
+
+    bottom: -50px;
+
+    font-size: 20px;
+
+    animation:
+        subir var(--tiempo)
+        linear forwards;
+
+    pointer-events: none;
+
+    z-index: 20;
+}
+
+
+@keyframes subir {
+
+    0% {
+
+        transform:
+            translateY(0)
+            scale(.5);
+
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    100% {
+
+        transform:
+            translateY(-110vh)
+            scale(1.3);
+
+        opacity: 0;
+    }
+}
+
+
+/* ================================
+   FRASES
+================================ */
+
+.frase {
+
+    margin-top: 30px;
+
+    font-size:
+        clamp(20px, 5vw, 32px);
+
+    font-style: italic;
+
+    max-width: 700px;
+
+    text-shadow:
+        0 0 10px
+        rgba(255,255,255,.5);
+}
+
+
+/* ================================
+   FOTOS
+================================ */
+
+.fotos {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 25px;
+
+    max-width: 1100px;
+
+    margin-top: 30px;
+}
+
+
+.tarjeta {
+
+    width: 250px;
+
+    padding: 12px;
+
+    background:
+        rgba(255,255,255,.07);
+
+    border:
+        1px solid
+        rgba(255,255,255,.2);
+
+    border-radius: 20px;
+
+    backdrop-filter: blur(10px);
+
+    box-shadow:
+        0 0 20px
+        rgba(150,70,255,.2);
+
+    transition: .4s;
+}
+
+
+.tarjeta:hover {
+
+    transform:
+        translateY(-10px)
+        rotate(1deg)
+        scale(1.03);
+
+    box-shadow:
+        0 0 35px
+        rgba(180,100,255,.6);
+}
+
+
+.tarjeta img {
+
+    width: 100%;
+
+    height: 250px;
+
+    object-fit: cover;
+
+    border-radius: 14px;
+}
+
+
+.tarjeta p {
+
+    font-size: 16px;
+
+    line-height: 1.5;
+
+    margin: 15px 5px 5px;
+}
+
+
+/* ================================
+   CARTA
+================================ */
+
+.carta {
+
+    max-width: 750px;
+
+    padding: 35px;
+
+    border-radius: 25px;
+
+    background:
+        rgba(255,255,255,.06);
+
+    border:
+        1px solid
+        rgba(255,255,255,.2);
+
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 0 40px
+        rgba(140,50,255,.2);
+
+    font-size: 18px;
+
+    line-height: 2;
+}
+
+
+/* ================================
+   FINAL
+================================ */
+
+.final {
+
+    min-height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 30px;
+}
+
+
+.final h2 {
+
+    font-size:
+        clamp(40px, 9vw, 80px);
+
+    margin: 0;
+
+    text-shadow:
+
+        0 0 15px white,
+
+        0 0 40px #d77cff,
+
+        0 0 80px #8d2cff;
+}
+
+
+.final p {
+
+    font-size: 20px;
+
+    max-width: 650px;
+
+    line-height: 1.8;
+
+    margin-top: 25px;
+}
+
+
+/* ================================
+   APARICIÓN
+================================ */
+
+@keyframes aparecer {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(25px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+
+/* ================================
+   MÓVIL
+================================ */
+
+@media(max-width:600px) {
+
+    .tarjeta {
+
+        width: 85vw;
+    }
+
+    .tarjeta img {
+
+        height: 300px;
+    }
+
+    .carta {
+
+        padding: 25px;
+
+        font-size: 16px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ============================================
+     GALAXIA
+============================================= -->
+
+<div
+    class="galaxia"
+    id="galaxia">
+</div>
+
+
+<!-- ============================================
+     MÚSICA
+
+     EL ARCHIVO DEBE ESTAR EN:
+
+     musica/cancion.mp3
+============================================= -->
+
+<audio
+    id="musica"
+    loop>
+
+    <source
+        src="musica/cancion.mp3"
+        type="audio/mpeg">
+
+</audio>
+
+
+
+<!-- ============================================
+     PANTALLA INICIAL
+============================================= -->
+
+<section
+    class="pantalla"
+    id="pantallaInicio">
+
+    <div class="inicio">
+
+
+        <!-- ========================================
+             CAMBIA ESTOS TEXTOS
+        ========================================= -->
+
+
+        <h1>
+
+            Para alguien especial ❤️
+
+        </h1>
+
+
+        <p>
+
+            Hice este pequeño universo
+            especialmente para ti...
+
+            ✨
+
+        </p>
+
+
+        <button
+            onclick="comenzar()">
+
+            Abrir ❤️
+
+        </button>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- ============================================
+     CONTENIDO PRINCIPAL
+============================================= -->
+
+<main
+    class="contenido"
+    id="contenido">
+
+
+
+<!-- ============================================
+     FOTO CENTRAL
+============================================= -->
+
+<section class="seccion">
+
+
+    <h2 class="titulo">
+
+        Mi universo ✨
+
+    </h2>
+
+
+    <!--
+    =============================================
+    FOTO CENTRAL
+
+    Pon tu foto en:
+
+    fotos/ella.jpg
+    =============================================
+    -->
+
+    <div class="orbita">
+
+        <img
+            class="foto-central"
+            src="fotos/ella.jpg"
+            alt="Una persona especial">
+
+    </div>
+
+
+    <p class="texto">
+
+        <!-- CAMBIA ESTE TEXTO -->
+
+        Entre tantas estrellas,
+        de alguna manera terminé
+        encontrando una que brilla
+        de una forma diferente. ❤️
+
+    </p>
+
+
+    <p class="frase">
+
+        <!-- CAMBIA ESTA FRASE -->
+
+        "Aquí puedes poner una frase
+        que tenga significado para ustedes."
+
+    </p>
+
+
+</section>
+
+
+
+<!-- ============================================
+     SEGUNDA SECCIÓN
+============================================= -->
+
+<section class="seccion">
+
+
+    <h2 class="titulo">
+
+        Algunas cosas que quería decirte 💜
+
+    </h2>
+
+
+    <p class="texto">
+
+        <!-- CAMBIA TODO ESTE TEXTO -->
+
+        Hay personas que aparecen
+        en nuestra vida y terminan
+        dejando recuerdos que uno
+        guarda con muchísimo cariño.
+
+        <br><br>
+
+        Y tú eres una de esas personas
+        que hacen que algunos días
+        sean un poquito más bonitos.
+
+    </p>
+
+
+</section>
+
+
+
+<!-- ============================================
+     FOTOS
+============================================= -->
+
+<section class="seccion">
+
+
+    <h2 class="titulo">
+
+        Algunos recuerdos 📸
+
+    </h2>
+
+
+    <p class="texto">
+
+        <!-- CAMBIA ESTE TEXTO -->
+
+        Aquí puedes poner fotos,
+        momentos o recuerdos
+        que quieras guardar en
+        este pequeño universo.
+
+    </p>
+
+
+    <div class="fotos">
+
+
+        <!-- FOTO 1 -->
+
+        <div class="tarjeta">
+
+            <img
+                src="fotos/foto1.jpg"
+                alt="Recuerdo 1">
+
+            <p>
+
+                <!-- FRASE FOTO 1 -->
+
+                Aquí puedes escribir
+                algo relacionado con
+                este recuerdo ❤️
+
+            </p>
+
+        </div>
+
+
+
+        <!-- FOTO 2 -->
+
+        <div class="tarjeta">
+
+            <img
+                src="fotos/foto2.jpg"
+                alt="Recuerdo 2">
+
+            <p>
+
+                <!-- FRASE FOTO 2 -->
+
+                Otro recuerdo que
+                quieras guardar aquí ✨
+
+            </p>
+
+        </div>
+
+
+
+        <!-- FOTO 3 -->
+
+        <div class="tarjeta">
+
+            <img
+                src="fotos/foto3.jpg"
+                alt="Recuerdo 3">
+
+            <p>
+
+                <!-- FRASE FOTO 3 -->
+
+                Y aquí otro momento
+                especial 💜
+
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- ============================================
+     CARTA
+============================================= -->
+
+<section class="seccion">
+
+
+    <h2 class="titulo">
+
+        Algo que quería decirte 💌
+
+    </h2>
+
+
+    <div class="carta">
+
+
+        <!-- =====================================
+             ESCRIBE AQUÍ TU MENSAJE PERSONAL
+        ====================================== -->
+
+
+        Hola ❤️
+
+        <br><br>
+
+        Aquí quiero escribirte algo
+        que realmente salga de mí.
+
+        <br><br>
+
+        No quería hacer simplemente
+        una página bonita.
+
+        Quería dejar aquí un pequeño
+        recuerdo que pudieras abrir
+        algún día y recordar que
+        alguien se tomó el tiempo
+        de hacer esto pensando en ti.
+
+        <br><br>
+
+        Gracias por todos esos
+        momentos, conversaciones,
+        risas y recuerdos.
+
+        <br><br>
+
+        Con cariño,
+
+        <br><br>
+
+        <!-- PON TU NOMBRE -->
+
+        Tu amigo ❤️
+
+
+    </div>
+
+
+</section>
+
+
+
+<!-- ============================================
+     FINAL
+============================================= -->
+
+<section class="final">
+
+
+    <h2>
+
+        Gracias por existir ❤️
+
+    </h2>
+
+
+    <p>
+
+        <!-- CAMBIA ESTE MENSAJE -->
+
+        Y aunque este universo
+        esté hecho solamente con
+        código, cada palabra que
+        aparece aquí fue puesta
+        pensando en ti.
+
+        <br><br>
+
+        Espero que cuando llegues
+        hasta aquí hayas sonreído
+        aunque sea un poquito. ✨
+
+    </p>
+
+
+    <div class="frase">
+
+        <!-- FRASE FINAL -->
+
+        "Algunas personas hacen
+        que el universo parezca
+        un lugar más bonito."
+
+    </div>
+
+
+</section>
+
+
+</main>
+
+
+
+<script>
+
+/* ============================================
+   ESTRELLAS
+============================================= */
+
+const galaxia =
+    document.getElementById("galaxia");
+
+
+for(let i = 0; i < 250; i++) {
+
+
+    const estrella =
+        document.createElement("div");
+
+
+    estrella.classList.add("estrella");
+
+
+    estrella.style.left =
+        Math.random() * 100 + "%";
+
+
+    estrella.style.top =
+        Math.random() * 100 + "%";
+
+
+    const tamaño =
+        Math.random() * 3 + 1;
+
+
+    estrella.style.width =
+        tamaño + "px";
+
+
+    estrella.style.height =
+        tamaño + "px";
+
+
+    estrella.style.setProperty(
+
+        "--duracion",
+
+        (Math.random() * 3 + 1) + "s"
+
+    );
+
+
+    galaxia.appendChild(estrella);
+
+}
+
+
+
+/* ============================================
+   CORAZONES
+============================================= */
+
+function crearCorazon() {
+
+
+    const corazon =
+        document.createElement("div");
+
+
+    corazon.classList.add("corazon");
+
+
+    const corazones = [
+
+        "❤️",
+        "💜",
+        "💗",
+        "💖",
+        "💕",
+        "✨"
+
+    ];
+
+
+    corazon.innerHTML =
+
+        corazones[
+            Math.floor(
+                Math.random()
+                * corazones.length
+            )
+        ];
+
+
+    corazon.style.left =
+
+        Math.random() * 100 + "vw";
+
+
+    corazon.style.fontSize =
+
+        (Math.random() * 20 + 15)
+        + "px";
+
+
+    corazon.style.setProperty(
+
+        "--tiempo",
+
+        (Math.random() * 5 + 5)
+        + "s"
+
+    );
+
+
+    document.body.appendChild(corazon);
+
+
+    setTimeout(
+
+        () => corazon.remove(),
+
+        10000
+
+    );
+
+}
+
+
+
+/* ============================================
+   MÚSICA CON FADE-IN
+============================================= */
+
+function iniciarMusica() {
+
+
+    const musica =
+        document.getElementById("musica");
+
+
+    musica.volume = 0;
+
+
+    musica.play()
+        .then(() => {
+
+
+            let volumen = 0;
+
+
+            const aumento =
+                setInterval(() => {
+
+
+                    volumen += 0.02;
+
+
+                    if(volumen >= 0.5) {
+
+                        volumen = 0.5;
+
+                        clearInterval(
+                            aumento
+                        );
+
+                    }
+
+
+                    musica.volume =
+                        volumen;
+
+
+                }, 100);
+
+
+        })
+        .catch(() => {
+
+            console.log(
+                "El navegador bloqueó la reproducción."
+            );
+
+        });
+
+}
+
+
+
+/* ============================================
+   ABRIR UNIVERSO
+============================================= */
+
+function comenzar() {
+
+
+    /* Iniciar música */
+
+    iniciarMusica();
+
+
+    /* Pantalla */
+
+    const pantalla =
+        document.getElementById(
+            "pantallaInicio"
+        );
+
+
+    const contenido =
+        document.getElementById(
+            "contenido"
+        );
+
+
+    pantalla.classList.add(
+        "oculta"
+    );
+
+
+    setTimeout(() => {
+
+
+        pantalla.style.display =
+            "none";
+
+
+        contenido.style.display =
+            "block";
+
+
+        setTimeout(() => {
+
+
+            contenido.classList.add(
+                "visible"
+            );
+
+
+            window.scrollTo({
+
+                top: 0,
+
+                behavior: "smooth"
+
+            });
+
+
+        }, 100);
+
+
+    }, 1500);
+
+}
+
+
+
+/* ============================================
+   CORAZONES CONSTANTES
+============================================= */
+
+setInterval(
+
+    crearCorazon,
+
+    700
+
+);
+
+</script>
+
+
+</body>
+
+</html>
